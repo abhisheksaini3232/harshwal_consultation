@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environments
+.venv/
+venv/
+
+# Secrets
+.env
+app/.env
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+docs/
+
+# Large generated artifacts
+model_training/artifacts/gguf/
+model_training/artifacts/lora_adapter/*.safetensors
+app/tool_server/*.index
+
+# Generated evaluation output
+model_training/artifacts/evaluation_llm_judge.json

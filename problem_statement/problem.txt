@@ -1,0 +1,91 @@
+START
+  │
+  │
+  │
+╔══════════════════════════════════════════════════╗
+║ (1) Dataset Preparation & Fine-tuning           ║
+╚══════════════════════════════════════════════════╝
+  │
+  ├─► [Dataset (.jsonl): 500 DevOps Q&A]
+  │       │
+  │       ├─► Data Cleaning/Normalization Script
+  │       ├─► Instruction Format Conversion
+  │       └─► Train/Val Split (e.g. 450/50)
+  │
+  └─► [LoRA/QLoRA Fine-tune]
+          │
+          ├─► Select Small LLM (e.g. Mistral-7B)
+          ├─► Run Training (Axolotl/HF Trainer)
+          ├─► Save LoRA Weights + Merge GGUF
+          └─► Evaluate on Val Set (metrics/logs)
+  │
+  ▼
+╔══════════════════════════════════════════════════╗
+║ (2) Local Model Server Setup                    ║
+╚══════════════════════════════════════════════════╝
+  │
+  ├─► Serve GGUF model (Ollama/llama.cpp)
+  ├─► Python REST API (FastAPI/Flask: /generate, /health)
+  ├─► Benchmarks: TTFT, tps, RAM, (compare quant formats)
+  └─► Dockerize server (docker-compose)
+  │
+  ▼
+╔══════════════════════════════════════════════════╗
+║ (3) MCP Tool Server (3 Tools)                   ║
+╚══════════════════════════════════════════════════╝
+  │
+  ├─► Tool 1: semantic_search (ChromaDB/FAISS)
+  ├─► Tool 2: run_python (sandbox subprocess)
+  ├─► Tool 3: extra (e.g., summarize_doc/fetch_url)
+  └─► JSON schema for each tool + tests
+  │
+  ▼
+╔══════════════════════════════════════════════════╗
+║ (4) AI Agent (ReAct Tool-using Agent)           ║
+╚══════════════════════════════════════════════════╝
+  │
+  ├─► Connect to Model server and MCP tools server
+  ├─► Discover tools (capability discovery)
+  ├─► ReAct Reasoning Loop (Thought → Action → Obs)
+  ├─► Chaining: uses tools in sequence if needed
+  └─► Maintains session memory per user
+  │
+  ▼
+╔══════════════════════════════════════════════════╗
+║ (5) Orchestrate & User Interface                ║
+╚══════════════════════════════════════════════════╝
+  │
+  ├─► main.py/app.py starts: model server, MCP tools, agent
+  ├─► Exposes User Interface (CLI or Gradio/Web)
+  ├─► Accepts User Query
+  ├─► Runs Agent Reasoning + Tool Calls
+  ├─► Shows Answer to User
+  ├─► Logs: timestamp, tools, tokens, latency, etc
+  │
+  ▼
+╔══════════════════════════════════════════════════╗
+║ (6) CI/CD Pipeline (GitHub Actions)             ║
+╚══════════════════════════════════════════════════╝
+  │
+  ├─► Lint + Type check code
+  ├─► Run model evaluation script → quality check
+  ├─► Docker build (multi-stage) + push (GHCR/Docker Hub)
+  ├─► Automated deployment (self-host/cloud/runner)
+  ├─► Post-deploy health check 
+  └─► Auto rollback if failed, badge added to README
+  │
+  ▼
+╔══════════════════════════════════════════════════╗
+║ (7) Ready for Use!                              ║
+╚══════════════════════════════════════════════════╝
+  │
+  └─► User opens interface, asks DevOps question
+              |
+         [Assistant]
+              |
+      [Local Model + Tools]
+              |
+         [Gives answer]
+              |
+         [Logs, Monitoring]
+STOP

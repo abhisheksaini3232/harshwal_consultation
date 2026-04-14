@@ -1,0 +1,3 @@
+Cloud Storage Policy
+
+All business documents must be stored only in approved corporate storage systems. Personal cloud accounts are not approved for company data. Sensitive files must remain encrypted and shared only with authorized employees.

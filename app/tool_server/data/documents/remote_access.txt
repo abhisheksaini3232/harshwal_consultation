@@ -1,0 +1,3 @@
+Remote Access Policy
+
+Remote access requires the approved company VPN and multi-factor authentication. Devices used for remote access must be registered and managed by IT. Direct exposure of internal services to the internet is prohibited.
